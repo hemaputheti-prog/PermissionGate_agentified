@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d17">
+  <meta name="description" content="Design human-reviewed permission boundaries for AI agent workflows. Build and export clear, local-first permission policies.">
+  <title>PermissionGate — Human-in-the-Loop Designer</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="stylesheet" href="./src/assistant.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#home" class="brand" aria-label="PermissionGate home">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><i></i></span>
+      <span>permission<span class="brand-accent">gate</span></span>
+    </a>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="top-nav" id="top-nav" aria-label="Main navigation">
+      <a href="#home" class="nav-active">Home</a>
+      <a href="#features">Features</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#designer" data-page-link="designer">Permission designer</a>
+      <a href="#dashboard" data-page-link="dashboard">Dashboard</a>
+      <a href="#designer" class="button button-primary" data-page-link="designer">Get started <span>→</span></a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero page-width">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status-dot"></span> HUMAN-IN-THE-LOOP · MANUAL MODE</div>
+        <h1>Give Your AI Agents Freedom. <span>Keep Control Where It Matters.</span></h1>
+        <p>Design intelligent permission boundaries, control risky agent actions and ensure human approval before sensitive operations.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#designer" data-page-link="designer">Design permission policy <span>→</span></a>
+          <a class="button button-quiet" href="#features">Explore features</a>
+        </div>
+        <div class="hero-note"><span class="tiny-check">✓</span> Local-first policy design <span class="note-separator">·</span> Optional assistant uses your chosen provider</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of workflow actions and permission levels">
+        <div class="visual-topline"><span>AGENT WORKFLOW <i></i></span><span class="live-label">POLICY PREVIEW</span></div>
+        <div class="workflow-preview">
+          <div class="preview-node preview-node-auto"><span class="node-icon">⌕</span><span><b>Search public web</b><small>Web operation</small></span><strong>AUTO-RUN</strong></div>
+          <span class="preview-connector"></span>
+          <div class="preview-node preview-node-once"><span class="node-icon">✉</span><span><b>Draft response</b><small>Communication</small></span><strong>ASK ONCE</strong></div>
+          <span class="preview-connector"></span>
+          <div class="preview-node preview-node-explicit"><span class="node-icon">↗</span><span><b>Send email</b><small>Communication</small></span><strong>APPROVAL</strong></div>
+        </div>
+        <div class="visual-divider"></div>
+        <div class="visual-foot"><span class="tiny-check">✓</span> Designed by you. Not enforced until integrated.</div>
+      </div>
+      <div class="hero-orb hero-orb-one"></div><div class="hero-orb hero-orb-two"></div>
+    </section>
+
+    <section class="trust-strip page-width">
+      <span>MAKE PERMISSION BOUNDARIES CLEAR</span>
+      <div><i class="dot dot-green"></i> Auto-Run</div><div><i class="dot dot-yellow"></i> Ask User Once</div><div><i class="dot dot-red"></i> Explicit Approval</div><div><i class="dot dot-blue"></i> You stay in control</div>
+    </section>
+
+    <section class="section page-width" id="features">
+      <div class="section-heading"><div class="eyebrow">A POLICY DESIGN WORKSPACE</div><h2>Clarity at every <span>decision point.</span></h2><p>Map the actions an agent could take, set boundaries yourself and make every approval requirement visible.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card"><span class="feature-icon icon-blue">⌘</span><h3>Visual workflow builder</h3><p>Arrange actions into an easy-to-follow sequence and see their permission levels at a glance.</p><span class="feature-meta">YOUR WORKFLOW · YOUR ORDER</span></article>
+        <article class="feature-card"><span class="feature-icon icon-green">✓</span><h3>Three clear permissions</h3><p>Choose automatic operation, one-time approval within a scope, or approval on every request.</p><span class="feature-meta">AUTO-RUN · ASK ONCE · EXPLICIT</span></article>
+        <article class="feature-card"><span class="feature-icon icon-orange">⚑</span><h3>Separate risk controls</h3><p>Classify risk independently from permission. High-risk auto-run choices are flagged for your review.</p><span class="feature-meta">RISK IS NOT PERMISSION</span></article>
+        <article class="feature-card"><span class="feature-icon icon-purple">▣</span><h3>Approval preview</h3><p>Design and simulate what a human approval prompt could look like—without running an action.</p><span class="feature-meta">SIMULATION ONLY</span></article>
+        <article class="feature-card"><span class="feature-icon icon-cyan">{ }</span><h3>Policy JSON generator</h3><p>Validate and export a structured policy generated from the workflow you actually designed.</p><span class="feature-meta">PORTABLE · REVIEWABLE</span></article>
+        <article class="feature-card"><span class="feature-icon icon-pink">◷</span><h3>Local workflow history</h3><p>Save your drafts and exported policy history in browser storage on this device.</p><span class="feature-meta">BROWSER-LOCAL</span></article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="page-width how-inner">
+        <div class="section-heading"><div class="eyebrow">A SIMPLE DESIGN PROCESS</div><h2>From action list to <span>policy draft.</span></h2><p>Make the decisions explicitly, check the configuration and keep the resulting JSON for future integration.</p></div>
+        <div class="steps-grid">
+          <article class="how-step"><span class="step-number">01</span><span class="step-icon">＋</span><h3>Describe your workflow</h3><p>Name the workflow and add actions from the library or create your own.</p></article>
+          <article class="how-step"><span class="step-number">02</span><span class="step-icon">⚑</span><h3>Set risk and permission</h3><p>Choose the risk classification and approval boundary for each action.</p></article>
+          <article class="how-step"><span class="step-number">03</span><span class="step-icon">{ }</span><h3>Validate and export</h3><p>Resolve missing settings, preview prompts and download your policy draft.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section page-width" id="permission-levels">
+      <div class="section-heading"><div class="eyebrow">THREE PERMISSION LEVELS</div><h2>Choose the boundary <span>that fits.</span></h2><p>Permission is your design decision. PermissionGate never silently assigns or changes it.</p></div>
+      <div class="permission-grid">
+        <article class="permission-card permission-auto"><div class="permission-indicator"></div><span class="permission-kicker">LOW-FRICTION DEFAULT</span><h3>Auto-Run</h3><p>Proceed without requesting user confirmation in the designed policy.</p><span class="permission-example">Example: search public pages</span></article>
+        <article class="permission-card permission-once"><div class="permission-indicator"></div><span class="permission-kicker">SCOPED APPROVAL</span><h3>Ask User Once</h3><p>Request approval once within your configured scope and duration.</p><span class="permission-example">Configure scope · duration · reset</span></article>
+        <article class="permission-card permission-explicit"><div class="permission-indicator"></div><span class="permission-kicker">REVIEW EACH REQUEST</span><h3>Require Explicit Approval</h3><p>Require a fresh, deliberate approval each time the action is requested.</p><span class="permission-example">Example: send an email</span></article>
+      </div>
+    </section>
+
+    <section class="mode-section page-width">
+      <div class="mode-copy"><div class="eyebrow">PHASE ONE · MANUAL MODE</div><h2>Designed by people. <span>Ready for future integration.</span></h2><p>The assistant helps describe and export approval boundaries. PermissionGate does not run the workflow’s actions or enforce a generated policy on a live agent.</p><a class="text-link" href="#designer" data-page-link="designer">Open the permission designer →</a></div>
+      <div class="mode-panel"><div class="mode-head"><span class="mode-indicator"></span> CURRENT CAPABILITIES <span class="mode-label">MANUAL ONLY</span></div><div class="mode-feature"><span class="tiny-check">✓</span> Workflow and action policy design</div><div class="mode-feature"><span class="tiny-check">✓</span> Simulated approval prompt</div><div class="mode-feature"><span class="tiny-check">✓</span> Local JSON export and history</div><div class="mode-feature mode-disabled"><span>○</span> AI agent integration <span>FUTURE</span></div><div class="mode-feature mode-disabled"><span>○</span> Policy enforcement <span>FUTURE</span></div></div>
+    </section>
+
+    <section class="app-shell page-width" id="dashboard">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-title"><span class="sidebar-mark">P</span> POLICY WORKSPACE</div>
+        <button class="side-link active" data-page="dashboard"><span>▦</span> Dashboard</button>
+        <button class="side-link" data-page="designer"><span>⌘</span> Permission designer</button>
+        <div class="sidebar-label">MANAGE</div>
+        <button class="side-link" data-page="history"><span>◷</span> Workflow history <span class="history-count" id="history-count">0</span></button>
+        <div class="sidebar-bottom"><span class="privacy-icon">◇</span><b>Local by design</b><p>Drafts and exports stay in this browser. If you use the assistant, its messages and current policy settings it reads go to the provider you choose.</p><span>MANUAL MODE · V1</span></div>
+      </aside>
+
+      <div class="app-main" id="workspace">
+        <div class="app-mobile-header"><button id="sidebar-toggle" aria-label="Toggle workspace menu">☰</button><span>POLICY WORKSPACE</span><span class="local-pill">LOCAL</span></div>
+        <div id="app-toast" role="status" aria-live="polite" hidden></div>
+
+        <section class="app-page active" id="page-dashboard" data-title="Dashboard">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / DASHBOARD</div><h2>Permission overview</h2><p>A snapshot of the workflows and policy drafts you have saved in this browser.</p></div><button class="button button-primary" data-action="new-workflow">＋ New workflow</button></div>
+          <div class="stats-grid">
+            <article class="stat-card"><div class="stat-label">TOTAL ACTIONS</div><strong id="stat-actions">0</strong><small>Across saved workflows</small></article>
+            <article class="stat-card stat-green"><div class="stat-label">AUTO-RUN</div><strong id="stat-auto">0</strong><small>Configured actions</small></article>
+            <article class="stat-card stat-yellow"><div class="stat-label">ASK USER ONCE</div><strong id="stat-once">0</strong><small>Configured actions</small></article>
+            <article class="stat-card stat-red"><div class="stat-label">EXPLICIT APPROVAL</div><strong id="stat-explicit">0</strong><small>Configured actions</small></article>
+            <article class="stat-card stat-purple"><div class="stat-label">TOTAL WORKFLOWS</div><strong id="stat-workflows">0</strong><small>Saved on this device</small></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel distribution-panel"><div class="panel-heading"><div><h3>Permission distribution</h3><p>Based on configured actions in saved workflows</p></div></div><div id="permission-distribution" class="distribution-bars"></div><div id="permission-empty" class="chart-empty">Save a workflow with configured permissions to see the distribution.</div></article>
+            <article class="panel risk-panel"><div class="panel-heading"><div><h3>Risk distribution</h3><p>Assigned risk classifications</p></div></div><div id="risk-distribution" class="risk-bars"></div><div id="risk-empty" class="chart-empty">Risk distribution appears when saved actions are classified.</div></article>
+          </div>
+          <div class="dashboard-bottom">
+            <article class="panel"><div class="panel-heading"><div><h3>Recent workflows</h3><p>Recently updated policy drafts</p></div><button class="text-button" data-page-link="history">View history →</button></div><div id="recent-workflows" class="recent-list"></div><div id="recent-empty" class="empty-inline">No saved workflows yet. Start by designing a policy.</div></article>
+            <article class="panel"><div class="panel-heading"><div><h3>Export history</h3><p>Policy files downloaded from this browser</p></div></div><div id="recent-exports" class="recent-list"></div><div id="exports-empty" class="empty-inline">Exported policies will appear here.</div></article>
+          </div>
+        </section>
+
+        <section class="app-page" id="page-designer" data-title="Permission designer">
+          <div class="page-heading"><div><div class="eyebrow">DESIGN / PERMISSION WORKFLOW</div><h2>Permission designer</h2><p>Describe the workflow, add actions, set boundaries and validate your draft.</p></div><span class="manual-tag"><i></i> MANUAL MODE</span></div>
+          <div class="designer-toolbar">
+            <label class="workflow-name-field">Workflow name<input id="workflow-name" placeholder="e.g. Support inbox assistant" maxlength="100"></label>
+            <label class="workflow-description-field">Description<input id="workflow-description" placeholder="What is this workflow intended to do?" maxlength="300"></label>
+            <div class="workflow-toolbar-actions"><button class="button button-quiet button-small" data-action="new-workflow">＋ New</button><button class="button button-quiet button-small" id="save-workflow">Save workflow</button><button class="button button-primary button-small" id="export-policy">Export policy ↓</button></div>
+          </div>
+          <div class="designer-layout">
+            <aside class="action-library panel">
+              <div class="panel-heading"><div><h3>Action library</h3><p>Add an action to your workflow</p></div></div>
+              <label class="search-field"><span>⌕</span><input id="action-search" type="search" placeholder="Find an action…" aria-label="Search action library"></label>
+              <div id="action-library-list" class="library-groups"></div>
+              <button class="button button-quiet custom-action-button" id="add-custom-action">＋ Create custom action</button>
+            </aside>
+            <div class="workflow-canvas-panel panel">
+              <div class="panel-heading"><div><h3>Workflow canvas</h3><p>Select an action to configure it. Use the arrows to arrange its sequence.</p></div><span class="canvas-count" id="canvas-count">0 ACTIONS</span></div>
+              <div id="workflow-empty" class="canvas-empty"><div class="empty-orbit">⌘</div><h3>Your workflow starts here</h3><p>Add actions from the library. Give each one a name, risk level and permission before exporting.</p><button class="button button-quiet" data-action="load-example">Load example workflow</button></div>
+              <div id="workflow-canvas" class="workflow-canvas" aria-label="Workflow actions"></div>
+              <div class="canvas-legend"><span><i class="legend-dot dot-green"></i> Auto-Run</span><span><i class="legend-dot dot-yellow"></i> Ask User Once</span><span><i class="legend-dot dot-red"></i> Explicit Approval</span><span class="legend-hint">↕ Reorder with action controls</span></div>
+            </div>
+          </div>
+          <div class="editor-lower-grid">
+            <section class="panel action-config-panel" id="action-config-panel">
+              <div class="panel-heading"><div><h3>Action configuration</h3><p id="selected-action-hint">Select an action on the canvas to edit its settings.</p></div></div>
+              <div id="action-config-empty" class="config-empty">Select a workflow action to edit its name, risk, permission and approval prompt.</div>
+              <form id="action-config-form" hidden>
+                <div class="config-grid"><label>Action name<input id="config-name" maxlength="100" required></label><label>Action identifier<input id="config-identifier" maxlength="80" placeholder="lowercase_snake_case" required></label></div>
+                <div class="config-grid"><label>Category<select id="config-category"></select></label><label>Risk classification<select id="config-risk"></select></label></div>
+                <label>Description<textarea id="config-description" rows="2" maxlength="500"></textarea></label>
+                <label>Action parameters <span class="label-hint">JSON object</span><textarea id="config-parameters" class="code-input" rows="3" spellcheck="false">{}</textarea></label>
+                <div class="form-divider"></div>
+                <fieldset class="permission-fieldset"><legend>Permission level</legend><div class="permission-options" id="permission-options"></div></fieldset>
+                <div id="risk-warning" class="risk-warning" role="status" hidden></div>
+                <div id="approval-config" hidden>
+                  <div class="form-divider"></div><div class="subsection-label">APPROVAL EXPERIENCE</div>
+                  <div id="once-config" hidden>
+                    <div class="config-grid"><label>Approval scope<select id="approval-scope"></select></label><label>Approval duration<select id="approval-duration"></select></label></div>
+                    <label class="checkbox-row"><input id="approval-reset" type="checkbox"> Reset approval after each session</label>
+                  </div>
+                  <label>Prompt title<input id="approval-title" maxlength="120"></label>
+                  <label>Confirmation message<textarea id="approval-message" rows="2" maxlength="500" placeholder="Explain why this approval is being requested."></textarea></label>
+                  <label>Warning text<textarea id="approval-warning" rows="2" maxlength="300" placeholder="Optional warning shown in the prompt"></textarea></label>
+                  <div class="config-grid"><label>Approve button label<input id="approval-approve-label" maxlength="40"></label><label>Deny button label<input id="approval-deny-label" maxlength="40"></label></div>
+                  <button type="button" class="button button-quiet button-small" id="preview-approval">Preview approval prompt</button>
+                </div>
+                <div class="form-divider"></div><label>Additional notes<textarea id="config-notes" rows="2" maxlength="400" placeholder="Optional internal design notes"></textarea></label>
+                <div id="action-form-error" class="inline-error" role="alert" hidden></div>
+              </form>
+            </section>
+
+            <section class="panel policy-panel">
+              <div class="panel-heading"><div><h3>Policy validation</h3><p>Review configuration before exporting.</p></div><span class="validation-badge" id="validation-badge">NOT VALIDATED</span></div>
+              <div id="validation-summary" class="validation-summary">Add and configure actions to validate this policy.</div>
+              <div id="validation-list" class="validation-list"></div>
+              <div class="panel-heading policy-json-heading"><div><h3>Generated policy JSON</h3><p>Updates from your workflow configuration. Export is a definition, not enforcement.</p></div><div class="json-actions"><button class="button button-quiet button-small" id="copy-policy">Copy</button><button class="button button-quiet button-small" id="download-policy">Download JSON</button></div></div>
+              <pre class="policy-json" id="policy-json" tabindex="0" aria-label="Generated policy JSON"></pre>
+            </section>
+          </div>
+          <div class="format-note"><span>ⓘ</span><div><b>Design only · not enforced</b><p>Exporting JSON does not apply these boundaries to an agent. PermissionGate does not execute developer-defined actions or enforce this policy on a live runtime.</p></div></div>
+        </section>
+
+        <section class="app-page" id="page-history" data-title="Workflow history">
+          <div class="page-heading"><div><div class="eyebrow">WORKSPACE / BROWSER STORAGE</div><h2>Workflow history</h2><p>Open, edit, export or delete policy drafts saved on this device.</p></div><button class="button button-primary" data-action="new-workflow">＋ New workflow</button></div>
+          <div id="history-empty" class="empty-state"><div class="empty-orbit">◷</div><h3>No saved workflows yet</h3><p>Your workflows appear here after you save them.</p><button class="button button-primary" data-action="new-workflow">Create your first workflow <span>→</span></button></div>
+          <div id="history-list" class="history-list"></div>
+          <div class="format-note"><span>ⓘ</span><div><b>Stored in this browser</b><p>Clearing site storage removes saved workflows and export history. Download policy JSON if you need a separate copy.</p></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="final-cta page-width"><div><div class="eyebrow">YOUR BOUNDARIES, MADE EXPLICIT</div><h2>Plan approval before <span>the first request.</span></h2><p>Start with a workflow draft and a clear human decision point.</p></div><a class="button button-primary" href="#designer" data-page-link="designer">Open Permission Designer <span>→</span></a><div class="cta-glow"></div></section>
+    <section id="assistant" class="assistant page-width" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask PermissionGate</h2>
+      <p>Review and configure a workflow-policy draft, check validation, and save or export it.</p>
+      <p class="assistant-note">Your chat messages and current policy settings the assistant reads are sent to the LLM provider you choose in settings. Private notes and approval-message text are excluded from the assistant's state read. Exporting downloads a policy description only; it does not enforce it.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+    </section>
+  </main>
+
+  <footer class="footer page-width"><a href="#home" class="brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><i></i></span><span>permission<span class="brand-accent">gate</span></span></a><span>Policy design that keeps people in the loop.</span><span>MANUAL MODE · LOCAL FIRST</span></footer>
+
+  <dialog class="approval-dialog" id="approval-dialog" aria-labelledby="modal-title">
+    <form method="dialog" class="modal-shell"><button class="modal-close" aria-label="Close approval preview">×</button><div class="modal-kicker"><span class="risk-pulse" id="modal-risk-dot"></span><span id="modal-risk-label">APPROVAL PREVIEW</span><span class="simulation-tag">SIMULATION ONLY</span></div><h2 id="modal-title">Approval required</h2><p class="modal-description" id="modal-description"></p><div class="modal-detail"><span>REQUESTED OPERATION</span><b id="modal-action-name"></b></div><div class="modal-detail"><span>PARAMETERS</span><pre id="modal-parameters"></pre></div><div class="modal-reason"><b>Why approval is requested</b><p id="modal-message"></p></div><div class="modal-scope" id="modal-scope" hidden></div><div class="modal-warning" id="modal-warning" hidden></div><div class="modal-actions"><button type="button" class="button button-danger" id="simulate-deny">Deny</button><button type="button" class="button button-primary" id="simulate-approve">Approve request</button></div><div class="modal-result" id="modal-result" role="status" hidden></div><p class="modal-footnote">This is a visual test only. No agent action will run.</p></form>
+  </dialog>
+  <dialog class="custom-dialog" id="custom-action-dialog" aria-labelledby="custom-dialog-title">
+    <form id="custom-action-form" class="custom-dialog-shell">
+      <button type="button" class="modal-close" id="close-custom-dialog" aria-label="Close custom action form">×</button>
+      <div class="eyebrow">ACTION LIBRARY / CUSTOM</div><h2 id="custom-dialog-title">Create custom action</h2>
+      <p>Describe the action for your policy draft. This does not create or execute a real operation.</p>
+      <label>Action name<input id="custom-action-name" maxlength="100" required placeholder="e.g. Update support ticket"></label>
+      <label>Description<textarea id="custom-action-description" maxlength="500" rows="2" placeholder="What would this action represent?"></textarea></label>
+      <label>Category<select id="custom-action-category"></select></label>
+      <label>Action parameters <span class="label-hint">JSON object</span><textarea id="custom-action-parameters" class="code-input" maxlength="2000" rows="3" spellcheck="false">{}</textarea></label>
+      <div id="custom-action-error" class="inline-error" role="alert" hidden></div>
+      <div class="custom-dialog-actions"><button type="button" class="button button-quiet" id="cancel-custom-action">Cancel</button><button type="submit" class="button button-primary">Add action</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>

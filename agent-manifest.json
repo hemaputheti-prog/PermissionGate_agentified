@@ -1,0 +1,68 @@
+{
+  "brand": "PermissionGate Assistant",
+  "networks": [
+    {
+      "name": "permissiongate",
+      "front_man": "permissiongate_assistant",
+      "hocon": "./permissiongate.network.json",
+      "description": "Design, validate, save and export a human-reviewed AI action-permission policy draft in PermissionGate.",
+      "tags": ["agentified-website", "policy-design"],
+      "sample_queries": [
+        "Show me the current workflow draft and its validation issues.",
+        "Create a support workflow and add a draft-email action.",
+        "Set this action to require explicit approval and explain what is still missing.",
+        "Can this policy enforce approval on a live agent automatically?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No partner networks are configured."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "permissiongate",
+    "front_man": "permissiongate_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#324fb4"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "permissiongate",
+        "front_man": "permissiongate_assistant",
+        "aliases": ["permissiongate", "permissiongate_assistant"],
+        "url": "permissiongate"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_policy_state", "create_workflow", "add_action", "configure_action", "save_workflow", "export_policy"]
+  }
+}
