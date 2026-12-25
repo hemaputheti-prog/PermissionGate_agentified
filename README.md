@@ -1,28 +1,54 @@
 # PermissionGate Agentified
 
-PermissionGate's existing policy designer is unchanged in theme and remains usable
-without the assistant. The assistant can create, configure, validate, and save local
-policy drafts. Exporting downloads a policy description only; it does not enforce that
-policy on an agent. Export requires a current draft version and a visitor confirmation.
-Private notes and approval-message text are not included in assistant state.
+PermissionGate helps you design and review draft permissions for AI actions. Use the
+designer or the optional assistant to create a workflow, configure its actions, check the
+draft, and save it in the browser.
 
-## Run and test
+## What it does
 
-Serve this folder with the official `serve_site.mjs` from the Open Agentic Web
-`agentify-website` skill. Use that server's static-hosting headers for runtime workers and
-discovery files. Configure the assistant's model in its settings; do not put provider
-keys in source files or publish them.
+- Creates and validates AI action-permission policy drafts.
+- Saves drafts locally in the browser.
+- Exports a policy description as a JSON file after visitor confirmation.
+- Keeps private notes and approval-message text out of the assistant's state.
 
-For Cloudflare Pages, use this folder as the project root, leave the build command blank,
-and set the output directory to `.`. Keep `_headers`: it enables cross-origin discovery
-and applies the required restrictive CSP to the coded-tool sandbox worker.
+An exported file describes a policy; it does not install or enforce that policy on a live
+agent. Review the draft and export before using it elsewhere. The site remains usable
+without the assistant.
 
-Run the focused page-action tests from this folder:
+## Use it on your device
+
+After the site is deployed, open its HTTPS address in a current desktop or mobile browser.
+There is nothing to install. To use the assistant, choose a model provider and configure
+your key in the assistant's AI model settings. Provider usage may incur charges. Never put
+API keys in this repository.
+
+## Run locally
+
+You need Node.js with npm. In PowerShell, open this folder and run:
+
+```powershell
+npx wrangler pages dev .
+```
+
+On its first run, `npx` may ask to download Wrangler. Open the local URL printed in the
+terminal (usually `http://localhost:8788`). Keep the terminal running while you use the
+site. The local URL is for this computer; use the deployed HTTPS address on phones or
+other devices.
+
+## Test
+
+From this folder, run:
 
 ```powershell
 npm test
 ```
 
-Rebuild or check `permissiongate.network.json` from `permissiongate.hocon` with the
-official `build_network.mjs` script. Do not hand-edit generated network or discovery
-files.
+## Deploy with Cloudflare Pages
+
+Connect this repository to Cloudflare Pages with the repository root as the project root.
+Choose no framework preset, leave the build command blank, and set the build output
+directory to `.`. Keep the `_headers` file: it enables cross-origin discovery and applies
+the restrictive Content Security Policy required by the coded-tool sandbox worker.
+
+This is a static browser app. It does not enforce exported policies or provide a public
+MCP server; those require separate infrastructure.
