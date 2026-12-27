@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "permissiongate",
+      "front_man": "permissiongate_assistant",
+      "aliases": [
+        "permissiongate",
+        "permissiongate_assistant"
+      ],
+      "url": "permissiongate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

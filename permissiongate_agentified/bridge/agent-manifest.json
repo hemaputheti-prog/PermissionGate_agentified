@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "permissiongate"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
