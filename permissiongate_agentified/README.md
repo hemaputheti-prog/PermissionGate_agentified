@@ -36,6 +36,10 @@ terminal (usually `http://localhost:8788`). Keep the terminal running while you 
 site. The local URL is for this computer; use the deployed HTTPS address on phones or
 other devices.
 
+On Windows, you can instead double-click `run-local.bat` in this folder. It starts the
+same local server and may download Wrangler on its first run; keep the window open while
+using the site.
+
 ## Test
 
 From this folder, run:
